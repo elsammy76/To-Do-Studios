@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do Studios</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: white;
+        color: black;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+    }
+
+    .header {
+        display: flex;
+        justify-content: flex-end;
+        padding: 20px;
+    }
+
+    .header img {
+        width: 120px;
+    }
+
+    .centerLogo {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .centerLogo img {
+        width: 180px;
+    }
+
+    .menu, .games, .info, .yt {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        text-align: center;
+    }
+
+    .button {
+        padding: 20px 40px;
+        background-color: #222;
+        border: 2px solid black;
+        border-radius: 10px;
+        font-size: 20px;
+        cursor: pointer;
+        color: white;
+        transition: 0.3s;
+    }
+
+    .button:hover {
+        background-color: #333;
+    }
+
+    .gameCard {
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .gameCard img {
+        width: 200px;
+        border-radius: 10px;
+        border: 2px solid black;
+        transition: 0.3s;
+    }
+
+    .gameCard img:hover {
+        transform: scale(1.05);
+    }
+
+    .closeBtn {
+        z-index: 999;
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        font-size: 25px;
+        cursor: pointer;
+        background: black;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 8px;
+    }
+
+    footer {
+        text-align:center;
+        padding: 15px;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background: white;
+    }
+
+    .discord {
+        color: blue;
+        cursor: pointer;
+    }
+
+</style>
+</head>
+
+<body>
+
+    <div class="header" id="rightLogo">
+        <img src="todostudioslogo.webp">
+    </div>
+
+    <!-- MENU PRINCIPAL -->
+    <div class="menu" id="mainMenu">
+        <div class="button" onclick="showGames()">Nuestros Juegos</div>
+        <div class="button" onclick="showInfo()">Información (Quiénes Somos)</div>
+        <div class="button" onclick="showYT()">Canal de YT</div>
+    </div>
+
+    <!-- MENU JUEGOS -->
+    <div class="games" id="gamesMenu" style="display:none;">
+        <div class="closeBtn" onclick="goHome()">X</div>
+
+        <div class="gameCard" onclick="window.location.href='https://www.roblox.com/es/games/136972291215727/Punch-the-zombie'">
+            <img src="punchzombie.webp">
+            <p>Punch the Zombie</p>
+        </div>
+
+        <div class="gameCard" onclick="window.location.href='https://www.roblox.com/es/games/115556812333762/Steal-a-Noob'">
+            <img src="stealanoob.webp">
+            <p>Steal a Noob</p>
+        </div>
+    </div>
+
+    <!-- INFORMACION -->
+    <div class="info" id="infoMenu" style="display:none; flex-direction:column;">
+
+        <div class="closeBtn" onclick="goHome()">X</div>
+
+        <div class="centerLogo" id="centerLogo">
+            <img src="todostudioslogo.webp">
+        </div>
+
+        <p style="max-width:600px;">
+        Somos una compañia dedicada a hacer juegos y hacer que demas gente aprenda scripting tanto como en español como en ingles, Nuestra compañia solo es de 1, si quieres unirte unete a nuestro 
+        <span class="discord" onclick="window.location.href='https://discord.gg/zFSxrpTp7c'">discord</span>
+        </p>
+
+    </div>
+
+    <!-- YOUTUBE -->
+    <div class="yt" id="ytMenu" style="display:none; flex-direction:column;">
+
+        <div class="closeBtn" onclick="goHome()">X</div>
+
+        <div class="gameCard" onclick="window.location.href='https://youtube.com/@ToDoStudiosOfficial'">
+            <img src="todostudioslogo.webp" style="width:180px;">
+            <p>Youtube Channel</p>
+        </div>
+
+    </div>
+
+    <footer>
+        Copyright by To-Do Studios &reg;
+    </footer>
+
+<script>
+
+function hideAll(){
+    document.getElementById("mainMenu").style.display = "none";
+    document.getElementById("gamesMenu").style.display = "none";
+    document.getElementById("infoMenu").style.display = "none";
+    document.getElementById("ytMenu").style.display = "none";
+}
+
+function showGames(){
+    hideAll();
+    document.getElementById("gamesMenu").style.display = "flex";
+}
+
+function showInfo(){
+    hideAll();
+    document.getElementById("infoMenu").style.display = "flex";
+    document.getElementById("rightLogo").style.display = "none";
+}
+
+function showYT(){
+    hideAll();
+    document.getElementById("ytMenu").style.display = "flex";
+}
+
+function goHome(){
+    hideAll();
+    document.getElementById("mainMenu").style.display = "flex";
+    document.getElementById("rightLogo").style.display = "flex";
+}
+
+</script>
+
+</body>
+</html>
